@@ -1,7 +1,7 @@
 """Washout dip rider for hourly SOL-ecosystem bars (bars-replay/v1).
 
 Causal rule, measured on the dev tape before submission: sit in cash
-until an asset has washed out at least 5.5% below its trailing 48-bar
+until an asset has washed out at least 5.5% below its trailing 44-bar
 high and has started bouncing off its 8-bar low, then ride the snap
 back at the 25% weight cap. Exits are a +3.5% take profit, a -5% stop,
 or a 27-bar time stop. A small rotating probe late in the window
@@ -21,7 +21,7 @@ TAKE_PROFIT = 0.035
 STOP_LOSS = 0.05
 MAX_HOLD = 27
 COOLDOWN = 5
-LOOKBACK = 48
+LOOKBACK = 44
 PROBE_START = 30
 PROBE_EVERY = 5
 PROBE_FRACTION = 0.02
