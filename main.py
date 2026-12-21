@@ -2,7 +2,7 @@
 
 Causal rule, measured on the dev tape before submission: sit in cash
 until an asset has washed out at least 5.5% below its trailing 48-bar
-high and has started bouncing off its 6-bar low, then ride the snap
+high and has started bouncing off its 8-bar low, then ride the snap
 back at the 25% weight cap. Exits are a +3.5% take profit, a -5% stop,
 or a 27-bar time stop. A small rotating probe late in the window
 guarantees the minimum-trade guardrail on a quiet tape. No momentum
@@ -83,7 +83,7 @@ def on_batch(state, batch):
             continue
         window = bars[-LOOKBACK:]
         drawdown = close / max(window) - 1
-        bounce = close / min(bars[-6:]) - 1
+        bounce = close / min(bars[-8:]) - 1
         if drawdown <= -DRAWDOWN_TRIGGER and bounce >= BOUNCE_MIN:
             # Reserve cash across this reply's buys: the harness does
             # not deduct pending orders, so unreserved buys overcommit
