@@ -1,7 +1,7 @@
 """Washout dip rider for hourly SOL-ecosystem bars (bars-replay/v1).
 
 Causal rule, measured on the dev tape before submission: sit in cash
-until an asset has washed out at least 5.5% below its trailing 44-bar
+until an asset has washed out at least 5.45% below its trailing 44-bar
 high and has started bouncing off its 8-bar low, then ride the snap
 back at the 25% weight cap. Exits are a +3.5% take profit, a -5% stop,
 or a 27-bar time stop. A small rotating probe late in the window
@@ -15,7 +15,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor"))
 import makefun_bars
 
-DRAWDOWN_TRIGGER = 0.055
+DRAWDOWN_TRIGGER = 0.0545
 BOUNCE_MIN = 0.003
 TAKE_PROFIT = 0.035
 STOP_LOSS = 0.05
